@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "501469788770",
+    "project_id": "concern-ticketing-system",
+    "storage_bucket": "concern-ticketing-system.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:501469788770:android:db8fad686865f67e03ef3b",
+        "android_client_info": {
+          "package_name": "com.example.hackathon_prob_4"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA96HTBDwPsCxWixMbEHHTpPhMT9ugrNGA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

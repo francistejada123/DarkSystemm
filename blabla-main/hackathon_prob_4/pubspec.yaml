@@ -1,0 +1,39 @@
+name: concern_ticketing_system
+description: Student Concern Ticketing System
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
+  firebase_storage: ^13.3.0
+  firebase_messaging: ^16.2.0
+  image_picker: ^1.0.5
+  provider: ^6.0.5
+  google_fonts: ^8.0.2
+  intl: ^0.20.2
+  flutter_local_notifications: ^21.0.0
+  pdf: ^3.11.0
+  http: ^1.1.0
+  shared_preferences: ^2.2.0
+  google_generative_ai: ^0.4.0
+
+  js: ^0.7.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/images/
+    - assets/icons/
