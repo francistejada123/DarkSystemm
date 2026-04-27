@@ -13,6 +13,33 @@ class SubmitConcernScreen extends StatefulWidget {
 }
 
 class _SubmitConcernScreenState extends State<SubmitConcernScreen> {
+    bool _isDescriptionRelated(String category, String description) {
+      final normalized = description.toLowerCase();
+      if (category == 'Academic') {
+        return normalized.contains('exam') || normalized.contains('quiz') ||
+            normalized.contains('assignment') || normalized.contains('project') ||
+            normalized.contains('attendance') || normalized.contains('permission') ||
+            normalized.contains('absence') || normalized.contains('test') ||
+            normalized.contains('grade') || normalized.contains('failed') ||
+            normalized.contains('review') || normalized.contains('academic');
+      } else if (category == 'Financial') {
+        return normalized.contains('financial') || normalized.contains('tuition') ||
+            normalized.contains('fee') || normalized.contains('payment') ||
+            normalized.contains('scholarship') || normalized.contains('grant') ||
+            normalized.contains('aid') || normalized.contains('budget') ||
+            normalized.contains('money') || normalized.contains('expense') ||
+            normalized.contains('loan') || normalized.contains('debt') ||
+            normalized.contains('borrow');
+      } else if (category == 'Welfare') {
+        return normalized.contains('welfare') || normalized.contains('counseling') ||
+            normalized.contains('mental') || normalized.contains('stress') ||
+            normalized.contains('anxiety') || normalized.contains('bullying') ||
+            normalized.contains('harassment') || normalized.contains('abuse') ||
+            normalized.contains('personal') || normalized.contains('family') ||
+            normalized.contains('relationship') || normalized.contains('emergency');
+      }
+      return true;
+    }
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -178,7 +205,13 @@ class _SubmitConcernScreenState extends State<SubmitConcernScreen> {
                   filled: true,
                   fillColor: Colors.grey.shade50,
                 ),
-                validator: (v) => v!.isEmpty ? 'Enter description' : null,
+                validator: (v) {
+                  if (v == null || v.isEmpty) return 'Enter description';
+                  if (!_isDescriptionRelated(_selectedCategory, v)) {
+                    return 'Description does not match the selected category. Please provide a valid concern.';
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: 16),
 

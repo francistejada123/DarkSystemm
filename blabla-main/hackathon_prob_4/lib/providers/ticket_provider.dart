@@ -6,6 +6,24 @@ import '../models/ticket.dart';
 import '../models/user.dart';
 
 class TicketProvider extends ChangeNotifier {
+    Future<void> updateTicketDetails(String ticketId, String category, String description) async {
+      try {
+        await _firestore.collection('tickets').doc(ticketId).update({
+          'category': category,
+          'description': description,
+        });
+        // Add audit log
+        await _firestore.collection('audit_logs').add({
+          'ticketId': ticketId,
+          'action': 'Details Edited',
+          'newValue': 'category/description',
+          'notes': 'Category: $category, Description: $description',
+          'timestamp': FieldValue.serverTimestamp(),
+        });
+      } catch (e) {
+        rethrow;
+      }
+    }
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseStorage _storage = FirebaseStorage.instance;
 

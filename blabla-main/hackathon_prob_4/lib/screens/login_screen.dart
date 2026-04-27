@@ -159,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       DropdownButtonFormField<String>(
                         value: _selectedRole,
                         decoration: InputDecoration(
-                          labelText: 'Role',
+                          labelText: 'Select Role',
                           prefixIcon: const Icon(Icons.badge),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),

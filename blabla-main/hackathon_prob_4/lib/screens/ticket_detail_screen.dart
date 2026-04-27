@@ -336,9 +336,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
             const SizedBox(height: 16),
 
             // Admin Action Buttons
-            if (isAdmin &&
-                widget.ticket.status != 'resolved' &&
-                widget.ticket.status != 'escalated')
+            if (isAdmin && widget.ticket.status != 'resolved')
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -372,17 +370,29 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                               style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.purple),
                             ),
-                          if (widget.ticket.status == 'screened')
-                            ElevatedButton.icon(
-                              onPressed:
-                                  _isProcessing ? null : _showResolutionDialog,
-                              icon: const Icon(Icons.check_circle),
-                              label: const Text('Resolve'),
-                              style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.green),
+                          if (widget.ticket.status == 'screened' || widget.ticket.status == 'escalated' || widget.ticket.status == 'pending')
+                            Row(
+                              children: [
+                                ElevatedButton.icon(
+                                  onPressed: _isProcessing ? null : _showResolutionDialog,
+                                  icon: const Icon(Icons.check_circle),
+                                  label: const Text('Resolve'),
+                                  style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.green),
+                                ),
+                                const SizedBox(width: 12),
+                                ElevatedButton.icon(
+                                  onPressed: _isProcessing ? null : () => _updateStatus('escalated'),
+                                  icon: const Icon(Icons.warning),
+                                  label: const Text('Escalate'),
+                                  style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.red),
+                                ),
+                              ],
                             ),
                         ],
                       ),
+                      const SizedBox(height: 16),
                     ],
                   ),
                 ),
